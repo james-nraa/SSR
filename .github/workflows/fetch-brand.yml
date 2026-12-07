@@ -1,0 +1,26 @@
+name: Fetch brand assets (temporary)
+on:
+  push:
+    branches: ["fetch-brand"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[fetched]')"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p brand && cd brand
+          A="Mozilla/5.0 (SSR library)"
+          for u in https://nraa.com.au/wp-content/uploads/2025/08/Logo.png \
+                   https://nraa.com.au/wp-content/uploads/2025/06/NRAA-Logo-June-2025.png \
+                   https://nraa.com.au/favicon.ico; do curl -fsSL -A "$A" -O "$u" || echo "fail $u"; done
+          curl -fsSL -A "$A" -o home.html https://nraa.com.au/ || true
+          grep -oE '(href|src)="[^"]+\.(css|png|svg|ico|jpg)[^"]*"' home.html | sort -u > links.txt || true
+          n=0; for u in $(grep -oE 'https://nraa\.com\.au[^"]+\.css[^"]*' links.txt | sed 's/&#038;/\&/g' | head -15); do n=$((n+1)); curl -fsSL -A "$A" -o "style$n.css" "$u" || true; done
+          grep -oE 'https://nraa\.com\.au[^"]+(icon|logo|Logo)[^"]*\.(png|svg|ico)' links.txt | sort -u | while read u; do curl -fsSL -A "$A" -O "$u" || true; done
+          ls -la
+      - run: |
+          git config user.name ssr-library-bot; git config user.email ssr-library-bot@users.noreply.github.com
+          git add -f brand && git commit -m "Fetched brand assets [fetched]" && git push
