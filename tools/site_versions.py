@@ -10,7 +10,7 @@ Version numbers count changes to the RULES only. The current version, and any pr
 version after it, are rebuilt with the latest website (layout, links, previews), but their
 rule text always comes from the commit they were released from, so improving the website
 never changes what a version's rules say. Earlier versions are frozen: built once, from
-their own commit, then left alone.
+their own commit; only their look (logo, colours, fonts) follows the current site.
 """
 import json
 import os
@@ -104,10 +104,54 @@ def build_tree(dest, rules_from, presentation_from=None):
     return True
 
 
+STYLE_KEYS = ("theme", "extra_css", "extra_javascript", "extra")
+
+
+def top_level_blocks(text):
+    """Split a mkdocs.yml into its top-level keys, keeping each block's text as written."""
+    blocks, key, buf = {}, None, []
+    order = []
+    for line in text.splitlines(keepends=True):
+        m = re.match(r"^([A-Za-z_]+):", line)
+        if m:
+            if key is not None or buf:
+                blocks[key] = "".join(buf)
+                order.append(key)
+            key, buf = m.group(1), []
+        buf.append(line)
+    blocks[key] = "".join(buf)
+    order.append(key)
+    return blocks, order
+
+
+def restyle(tree, style_from="origin/main"):
+    """Give a version that keeps its own pages the current look: logo, colours, fonts and
+    page scripts. Only the theme settings and docs/assets change; rule pages, navigation
+    and everything else stay exactly as released."""
+    sh("git", "checkout", style_from, "--", "docs/assets", cwd=tree)
+    new, _ = top_level_blocks(sh("git", "show", f"{style_from}:mkdocs.yml", capture=True) + "\n")
+    old, order = top_level_blocks((tree / "mkdocs.yml").read_text(encoding="utf-8"))
+    for k in STYLE_KEYS:
+        if k in new:
+            if k not in old:
+                order.insert(order.index("theme") + 1 if "theme" in order else len(order), k)
+            old[k] = new[k] if new[k].endswith("\n\n") else new[k] + "\n"
+    (tree / "mkdocs.yml").write_text("".join(old[k] for k in order), encoding="utf-8")
+
+
+def keep_pdf(version, pdfs):
+    """mike replaces a version's folder, so keep its released PDF to put back afterwards."""
+    pdf = Path(tempfile.mkdtemp()) / "SSR.pdf"
+    r = subprocess.run(["git", "show", f"origin/gh-pages:{version}/SSR.pdf"], cwd=ROOT, capture_output=True)
+    if r.returncode == 0:
+        pdf.write_bytes(r.stdout)
+        pdfs[version] = pdf
+
+
 def deploy(tree, version, title, aliases=(), pdfs=None, label=None, quiet_fail=False):
     if sh("mkdocs", "build", "--strict", "-q", "-d", str(tree / "_check"), cwd=tree, check=False) != 0:
         if quiet_fail:
-            print(f"V{version} keeps the website it was released with (its pages predate the current layout).")
+            print(f"V{version} pages predate the current layout: rebuilt with its own pages and the current look.")
         else:
             print(f"!! V{version} did not build; the published copy is left unchanged.")
         shutil.rmtree(tree / "_check", ignore_errors=True)
@@ -162,13 +206,21 @@ def main():
                 built = deploy(tree, v, info["title"], pdfs=pdfs, label=info["title"], quiet_fail=True)
                 sh("git", "worktree", "remove", "--force", str(tree))
             else:
-                print(f"V{v} keeps the website it was released with (it predates the single book).")
-        if not built and v not in have:
-            build_tree(tree, info["rules_from"])  # frozen: built once, from its own commit
-            built = deploy(tree, v, info["title"], pdfs=pdfs, label=info["title"])
+                print(f"V{v} predates the single book: its own pages and rules, with the current look.")
+        if not built:
+            # rules and pages exactly as released, with the current look
+            build_tree(tree, info["rules_from"])
+            restyle(tree)
+            if v in have:
+                keep_pdf(v, pdfs)
+                built = deploy(tree, v, info["title"])
+            else:
+                built = deploy(tree, v, info["title"], pdfs=pdfs, label=info["title"])
             sh("git", "worktree", "remove", "--force", str(tree))
-        if not built and v in have and have[v].get("title") != info["title"]:
-            sh("mike", "retitle", "--push", v, info["title"])
+            if not built:
+                pdfs.pop(v, None)
+                if v in have and have[v].get("title") != info["title"]:
+                    sh("mike", "retitle", "--push", v, info["title"])
 
     # old site names become redirects to the version that replaced them
     for v, info in versions.items():
