@@ -17,6 +17,9 @@ import markdown
 import yaml
 from weasyprint import HTML
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import linkrefs  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SECTIONS = ("Standard Shooting Rules",)
@@ -43,7 +46,7 @@ def nav_pages(nav, take=False):
                     yield val
 
 
-def render(rel):
+def render(rel, href_for=None):
     text = (DOCS / rel).read_text(encoding="utf-8")
     text = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S)
     if rel in ("legacy/rescinded.md", "ssr/former-numbering.md") or rel.endswith("index.md"):
@@ -55,6 +58,8 @@ def render(rel):
     body = re.sub(r'src="([^"]+)"', lambda m: f'src="{(base / m.group(1)).resolve().as_uri()}"', body)
     # internal links become in-document links where possible
     body = re.sub(r'href="[^"#]*\.md#([^"]+)"', r'href="#\1"', body)
+    if href_for and rel.startswith("ssr/"):
+        body = linkrefs.link_html(body, href_for)
     title = re.search(r"<h1[^>]*>(.*?)</h1>", body)
     return (title.group(1) if title else rel), body
 
@@ -70,6 +75,7 @@ h2 { font-size: 12pt; margin-top: 14pt; } h3 { font-size: 10.5pt; } h4 { font-si
 h2, h3, h4 { page-break-after: avoid; }
 a { color: inherit; text-decoration: none; }
 a.rule-num { font-weight: bold; margin-right: 4pt; }
+a.rule-ref { color: #008948; }
 p { margin: 4pt 0; orphans: 3; widows: 3; }
 table { border-collapse: collapse; width: 100%; font-size: 7.5pt; }
 th, td { border: 1px solid #999; padding: 2pt 3pt; vertical-align: top; }
@@ -90,8 +96,18 @@ def main():
     edition = sys.argv[2] if len(sys.argv) > 2 else "Draft"
     cfg = yaml.load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"), Loader=_Loader)
     parts, toc = [], []
-    for n, rel in enumerate(nav_pages(cfg["nav"])):
-        r = render(rel)
+    pages = list(nav_pages(cfg["nav"]))
+    anchors = {rel: f"page-{n}" for n, rel in enumerate(pages)}
+    index = dict(zip(("rule", "chapter", "appendix"), linkrefs.build_index(DOCS)))
+
+    def href_for(kind, key):
+        rel = index[kind].get(key)
+        if not rel or rel not in anchors:
+            return None
+        return f"#{key}" if kind == "rule" else f"#{anchors[rel]}"
+
+    for n, rel in enumerate(pages):
+        r = render(rel, href_for)
         if not r:
             continue
         title, body = r

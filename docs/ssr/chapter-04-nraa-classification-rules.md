@@ -109,7 +109,7 @@ source_pages: "40-44"
 
 <a class="rule-num" id="4.5.4" href="#4.5.4" data-depth="2">4.5.4</a> Calculation of Grades. Grades will be calculated using:
 
-<a class="rule-num" id="4.5.4.1" href="#4.5.4.1" data-depth="3">4.5.4.1</a> The scores of competitors described at Rule 4.5.2 and R u l e 4.5.3 above will be used by removing V Bulls (ie a score of 50.7 at 300m will be 50) and calculating a percentage based on the maximum possible score at a competition / competition aggregate; and
+<a class="rule-num" id="4.5.4.1" href="#4.5.4.1" data-depth="3">4.5.4.1</a> The scores of competitors described at Rule 4.5.2 and Rule 4.5.3 above will be used by removing V Bulls (ie a score of 50.7 at 300m will be 50) and calculating a percentage based on the maximum possible score at a competition / competition aggregate; and
 
 <a class="rule-num" id="4.5.5" href="#4.5.5" data-depth="2">4.5.5</a> The scores of competitors with incomplete Competition Aggregate score will be removed in the initial calculation of Grades (see also Rule 4.5.2.5.1) . An incomplete range score is due to a competitor having retired or other event outside of the competitors control as per Rule 3.14.1. That is the competitor has not fired all counting shots as per the match conditions. The RO/CRO must decide that the range is incomplete and subsequently annotate the score card to reflect that they have approved the range for the competitor as being ‘Incomplete’.
 

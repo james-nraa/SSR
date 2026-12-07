@@ -27,6 +27,8 @@ National Rifle Association of Australia
 - **Every rule has its own link.** Click a rule number to get a link straight to it, e.g.
   [`.../chapter-04-nraa-classification-rules/#4.5.2`](ssr/chapter-04-nraa-classification-rules.md#4.5.2). Paste that link into an email, a match
   program or a protest ruling.
+- **References are links.** Wherever a rule mentions another rule, chapter or appendix ("as per
+  Rule 3.24.5", "see Chapter 4"), the reference links straight to it, on the site and in the PDF.
 - **Editions:** the version menu at the top switches between published editions, so you can always
   see the rules that applied on a given date.
 - **PDF:** <a href="SSR.pdf">download this version as a PDF</a>. The PDF is generated from these
