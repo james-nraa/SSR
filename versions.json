@@ -7,9 +7,7 @@
   {
     "version": "2027-01.3",
     "title": "2027-01.3",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "2027-01.2",
@@ -35,6 +33,13 @@
     "version": "2026-01",
     "title": "2026-01",
     "aliases": []
+  },
+  {
+    "version": "3.0",
+    "title": "V3.0 \u2014 1 Jan 2027 (proposed): one book",
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "2.1",
