@@ -8,6 +8,11 @@ on:
   push:
     branches: [main]
 
+env:
+  # MkDocs is pinned to 1.6.1 (requirements.txt), so Material's notice about MkDocs 2.0
+  # does not apply here; switch it off to keep the build logs readable.
+  NO_MKDOCS_2_WARNING: "true"
+
 permissions:
   contents: read
 
