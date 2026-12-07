@@ -1,7 +1,7 @@
 ---
 title: "Appendix 3 — Service Rifle Range Commands (Chapter 16)"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "58-62"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "54-58"
 ---
 
 # Appendix 3 — Service Rifle Range Commands (Chapter 16)

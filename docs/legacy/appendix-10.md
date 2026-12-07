@@ -1,7 +1,7 @@
 ---
 title: "Appendix 10 — Service Rifle Approved Sniper Rifles"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "75-77"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "71-73"
 hide:
   - toc
 ---

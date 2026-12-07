@@ -1,12 +1,14 @@
 ---
 title: "Chapter 24 — Precision Service Rifle"
-edition: "V8.0 (1 Jan 2026)"
+edition: "V9.0 (draft, 1 Jan 2027)"
 source_pages: "42-53"
 ---
 
 # Chapter 24 — Precision Service Rifle
 
-Where there is a conflict between this Chapter and the New SSR V2.0 on matters of safety, range commands, targetry and competition procedures, the New SSR are to take precedence.
+Where there is a conflict between this Chapter and the New SSR on matters of safety, range commands, targetry and competition procedures, the New SSR are to take precedence.
+
+Note: New SSR Released on 1 Jan 27 has new words of command and firearm/ weapon states.
 
 ## 24 Preamble to Chapter 24 { #24 }
 

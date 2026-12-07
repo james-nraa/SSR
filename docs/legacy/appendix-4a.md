@@ -1,7 +1,7 @@
 ---
 title: "Appendix 4a — Field & Rimfire Class Range Orders (Chapter 17)"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "63-65"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "59-61"
 ---
 
 # Appendix 4a — Field & Rimfire Class Range Orders (Chapter 17)

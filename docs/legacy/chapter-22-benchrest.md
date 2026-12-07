@@ -1,12 +1,12 @@
 ---
 title: "Chapter 22 — 600 & 1000 Yard Global Bench Rest"
-edition: "V8.0 (1 Jan 2026)"
+edition: "V9.0 (draft, 1 Jan 2027)"
 source_pages: "32-41"
 ---
 
 # Chapter 22 — 600 & 1000 Yard Global Bench Rest
 
-Rules for 600 & 1000 yard Benchrest Rifle Shooting Competitions in Australia Where there is a conflict between this Chapter and the New SSR V2.0 on matters of safety, range commands, targetry and competition procedures, the New SSR are to take precedence.
+Rules for 600 & 1000 yard Benchrest Rifle Shooting Competitions in Australia Where there is a conflict between this Chapter and the New SSR on matters of safety, range commands, targetry and competition procedures, the New SSR are to take precedence.
 
 ## 22.0 Preamble (600yds & 1000yds) { #22.0 }
 

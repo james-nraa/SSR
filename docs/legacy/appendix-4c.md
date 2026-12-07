@@ -1,7 +1,7 @@
 ---
 title: "Appendix 4c — Rimfire Class Course of Fire (Chapter 17)"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "68-69"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "64-65"
 ---
 
 # Appendix 4c — Rimfire Class Course of Fire (Chapter 17)

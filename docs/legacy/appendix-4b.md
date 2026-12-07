@@ -1,7 +1,7 @@
 ---
 title: "Appendix 4b — Field Class Course of Fire (Chapter 17)"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "66-67"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "62-63"
 ---
 
 # Appendix 4b — Field Class Course of Fire (Chapter 17)

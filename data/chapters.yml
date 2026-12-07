@@ -57,12 +57,12 @@ legacy:
     - {chapter: 16, title: "Service Rifle Shooting", status: active}
     - {chapter: 17, title: "Field & Rimfire Class Target Shooting", status: active}
     - {chapter: 18, title: "Match Rifle", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
-    - {chapter: 19, title: "Long Range Black Powder Target Shooting", status: active}
+    - {chapter: 19, title: "Long Range Black Powder Target Shooting", status: moved, since: "V9.0 (1 Jan 2027)", note: "Moved to New SSR V3.0."}
     - {chapter: 20, title: "F Class", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
     - {chapter: 21, title: "Legacy chapter 21", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
     - {chapter: 22, title: "600 & 1000 Yard Global Bench Rest", status: active}
     - {chapter: 23, title: "Sporter", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
     - {chapter: 24, title: "Precision Service Rifle", status: active}
-    - {chapter: 25, title: "Biathlon Rules for use on NRAA Ranges", status: active}
+    - {chapter: 25, title: "Biathlon Rules for use on NRAA Ranges", status: moved, since: "V9.0 (1 Jan 2027)", note: "Moved to New SSR V3.0."}
     - {chapter: 26, title: "Legacy chapter 26", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
   appendices: ["3", "4a", "4b", "4c", "4d", "4e", "9", "10"]

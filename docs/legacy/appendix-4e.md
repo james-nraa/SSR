@@ -1,7 +1,7 @@
 ---
 title: "Appendix 4e — Field & Rimfire Class Grading (Chapter 17)"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "71-71"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "67-67"
 ---
 
 # Appendix 4e — Field & Rimfire Class Grading (Chapter 17)

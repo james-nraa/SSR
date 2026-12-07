@@ -1,7 +1,7 @@
 ---
 title: "Appendix 4d — FCTS & RCTS Targets and Ancillary Equipment (Chapter 17)"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "70-70"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "66-66"
 ---
 
 # Appendix 4d — FCTS & RCTS Targets and Ancillary Equipment (Chapter 17)

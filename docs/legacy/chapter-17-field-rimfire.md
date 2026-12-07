@@ -1,12 +1,14 @@
 ---
 title: "Chapter 17 — Field & Rimfire Class Target Shooting [FCTS & RCTS]"
-edition: "V8.0 (1 Jan 2026)"
-source_pages: "20-30"
+edition: "V9.0 (draft, 1 Jan 2027)"
+source_pages: "21-31"
 ---
 
 # Chapter 17 — Field & Rimfire Class Target Shooting [FCTS & RCTS]
 
-Where there is a conflict between this Chapter and the New SSR V2.0 on matters of safety, range commands, targetry and competition procedures, the New SSR are to take precedence.
+Where there is a conflict between this Chapter and the New SSR on matters of safety, range commands, targetry and competition procedures, the New SSR are to take precedence.
+
+Note: New SSR Released on 1 Jan 27 has new words of command and firearm/ weapon states.
 
 ## 17.1 Rifles – Field Class Target Shooting (FCTS) { #17.1 }
 
