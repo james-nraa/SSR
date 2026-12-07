@@ -30,3 +30,8 @@ a.rule-num:target {
   font-weight: 600;
   background: var(--md-default-fg-color--lightest);
 }
+
+/* Indent sub-rules by depth (4.5.1 > 4.5.1.1 > 4.5.1.1.1) */
+.md-typeset p:has(> a.rule-num[data-depth="3"]) { margin-left: 1.2rem; }
+.md-typeset p:has(> a.rule-num[data-depth="4"]) { margin-left: 2.4rem; }
+.md-typeset p:has(> a.rule-num[data-depth="5"]) { margin-left: 3.6rem; }
