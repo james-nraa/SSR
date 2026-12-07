@@ -1,0 +1,59 @@
+/* NRAA branding.
+   Colours are taken from the NRAA logo and nraa.com.au (2025 logo):
+     navy  #131e35  (site header; logo lettering #081a32)
+     green #008948  (rifles, kangaroo)
+     gold  #ffcb05  (Southern Cross stars)
+   Headings use Poppins, the typeface of nraa.com.au. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap");
+
+:root {
+  --nraa-navy: #131e35;
+  --nraa-green: #008948;
+  --nraa-gold: #ffcb05;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--nraa-navy);
+  --md-primary-fg-color--light: #2a3a5e;
+  --md-primary-fg-color--dark: #0b1222;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--nraa-green);
+  --md-accent-fg-color--transparent: rgba(0, 137, 72, 0.1);
+  --md-accent-bg-color: #ffffff;
+}
+
+/* Links in NRAA green; a lighter green in dark mode for contrast */
+[data-md-color-scheme="default"] { --md-typeset-a-color: var(--nraa-green); }
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #3fc48a;
+  --md-accent-fg-color: #3fc48a;
+  --md-default-bg-color: #0f1626;
+}
+
+/* Header and tabs: navy, with a gold rule beneath like the stars on the logo */
+.md-header, .md-tabs { background-color: var(--nraa-navy); }
+.md-tabs { border-bottom: 3px solid var(--nraa-gold); }
+.md-header__button.md-logo img { height: 2.1rem; width: auto; }
+.md-tabs__link--active, .md-tabs__item--active .md-tabs__link { color: var(--nraa-gold); opacity: 1; }
+
+/* Typeface */
+.md-header__title, .md-tabs__link,
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-nav__title {
+  font-family: "Poppins", var(--md-text-font-family), sans-serif;
+}
+.md-typeset h1 { font-weight: 600; color: var(--nraa-navy); }
+[data-md-color-scheme="slate"] .md-typeset h1 { color: #e8ecf4; }
+.md-typeset h2 { font-weight: 600; }
+
+/* Footer */
+.md-footer, .md-footer-meta { background-color: var(--nraa-navy); }
+.md-footer-meta { border-top: 3px solid var(--nraa-green); }
+
+/* Home page masthead */
+.nraa-masthead { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.2rem; }
+.nraa-masthead img { width: 96px; height: 96px; flex: none; }
+.nraa-masthead h1 { margin: 0; }
+.nraa-masthead p { margin: .2rem 0 0; color: var(--md-default-fg-color--light); }
