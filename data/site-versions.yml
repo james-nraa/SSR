@@ -4,22 +4,30 @@
 #   V3.1, V3.2  each approved amendment after it (rulings, corrections, clarifications)
 #
 # Only changes to the rules change the number. Website and PDF improvements (layout,
-# links, previews) are applied to the published version without a new number.
+# links, previews) are applied to the published versions without a new number.
 #
-# New versions need no entry here: publishing a GitHub release tagged v3.1 publishes V3.1.
-# This file records versions published before this numbering was adopted, the commit
-# their rules come from, and the old site names, which keep working as redirects.
+# The site follows the GitHub releases page:
+#   - the release marked "Latest" is the version readers see first;
+#   - a pre-release is published, marked "(proposed)", but is not the default.
+#
+# New versions need no entry here: a GitHub release tagged v3.1 publishes V3.1.
+# This file maps releases made before this numbering (tags such as v2027-01) to their
+# version number, says which commit their rules come from, and lists their old site
+# names, which keep working as redirects.
 
 versions:
   - version: "2.0"
-    title: "V2.0 — 1 Jan 2026 (New SSR + old SSR V8.0)"
+    release_tag: v2026-01
     rules_from: v2026-01
+    title: "V2.0"
     replaces: ["2026-01"]
   - version: "2.1"
-    title: "V2.1 — 1 May 2026 (Rules Committee clarifications)"
+    release_tag: v2026-05
     rules_from: v2026-05
+    title: "V2.1"
     replaces: ["2026-05"]
   - version: "3.0"
-    title: "V3.0 — 1 Jan 2027 (proposed): one book"
-    rules_from: v2027-01.3
+    release_tag: v2027-01
+    rules_from: v2027-01.3      # v2027-01 plus the "R u l e 4.5.3" spacing fix
+    title: "V3.0"
     replaces: ["2027-01", "2027-01.1", "2027-01.2", "2027-01.3"]

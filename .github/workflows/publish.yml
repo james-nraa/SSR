@@ -4,22 +4,27 @@ name: Publish
 #   V3.0       a release adopted by the Board        -> GitHub release tagged v3.0
 #   V3.1, V3.2 each approved amendment after it       -> GitHub release tagged v3.1, ...
 #
-# push to main  -> publishes the "draft", and refreshes the current version with the
-#                  latest website (layout, links, previews). Its rule text is unchanged:
-#                  it always comes from the commit that version was released from.
-# release vX.Y  -> publishes VX.Y, makes it the default ("latest"),
-#                  and attaches its PDF to the GitHub release.
+# The site follows the GitHub releases page:
+#   - the release marked "Latest" is the version readers see first;
+#   - a pre-release is published as "(proposed)", but is not the default.
 #
-# Publishing the website needs GitHub Pages turned on for this repository
-# (Settings -> Pages -> Deploy from branch -> gh-pages). Pages on a PRIVATE
-# repository needs a paid GitHub plan. Until Pages is available, set the
-# repository variable PUBLISH_SITE to "false": everything else still runs and the
-# built site + PDF are attached to each workflow run as downloads.
+# push to main         -> publishes the "draft", and refreshes the current version (and
+#                         any proposed one) with the latest website. Their rule text never
+#                         changes: it comes from the commit each was released from.
+# release published,
+# released or edited   -> syncs the site with the releases page (e.g. on the day a
+#                         pre-release is made the Latest release) and attaches the PDF.
+# daily, 00:30 Sydney  -> the same sync, as a backup (GitHub runs a release's workflow from
+#                         the release's own tag, so tags made before this file existed do
+#                         not trigger it).
+# Run workflow button  -> the same sync, on demand.
 on:
   push:
     branches: [main]
   release:
-    types: [published]
+    types: [published, released, prereleased, edited]
+  schedule:
+    - cron: "30 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -47,15 +52,6 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
           pip install -r requirements.txt
 
-      - name: Check the release tag
-        if: github.event_name == 'release'
-        run: |
-          tag="${{ github.event.release.tag_name }}"
-          if ! echo "$tag" | grep -Eq '^v[0-9]+\.[0-9]+$'; then
-            echo "::error::Release tags must be the rules version, vMAJOR.REVISION (e.g. v3.1). Got '$tag'."
-            exit 1
-          fi
-
       - name: Build and check
         run: mkdocs build --strict
 
@@ -66,17 +62,18 @@ jobs:
         run: |
           git config user.name  "ssr-library-bot"
           git config user.email "ssr-library-bot@users.noreply.github.com"
-          if [ "${{ github.event_name }}" = "release" ]; then
-            python tools/site_versions.py release "${{ github.event.release.tag_name }}"
-          else
+          if [ "${{ github.event_name }}" = "push" ]; then
             python tools/site_versions.py draft
+          else
+            python tools/site_versions.py sync
           fi
 
       - name: Attach PDF to the release
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && (github.event.action == 'published' || github.event.action == 'released')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${{ github.event.release.tag_name }}"
-          python tools/build_pdf.py "SSR-${tag#v}.pdf" "V${tag#v} — ${{ github.event.release.name }}"
-          gh release upload "$tag" "SSR-${tag#v}.pdf" --clobber
+          name="${{ github.event.release.name }}"
+          python tools/build_pdf.py "SSR-${name:-$tag}.pdf" "${name:-$tag}"
+          gh release upload "$tag" "SSR-${name:-$tag}.pdf" --clobber
