@@ -5,18 +5,13 @@
     "aliases": []
   },
   {
-    "version": "2027-01.3",
-    "title": "2027-01.3",
-    "aliases": []
-  },
-  {
     "version": "3.0",
     "title": "V3.0 \u2014 1 Jan 2027 (proposed): one book",
     "aliases": [
+      "latest",
       "2027-01.1",
-      "2027-01",
       "2027-01.2",
-      "latest"
+      "2027-01"
     ]
   },
   {
