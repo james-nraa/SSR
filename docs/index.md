@@ -4,7 +4,15 @@ hide:
   - navigation
 ---
 
-# NRAA Standard Shooting Rules
+<div class="nraa-masthead" markdown>
+<img src="assets/brand/nraa-logo.png" alt="National Rifle Association of Australia">
+<div markdown>
+
+# Standard Shooting Rules
+
+National Rifle Association of Australia
+</div>
+</div>
 
 !!! warning "Demonstration library"
     This is a working demonstration of how the Standard Shooting Rules (SSR) could be kept as a
