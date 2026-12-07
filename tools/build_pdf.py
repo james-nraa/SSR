@@ -19,7 +19,7 @@ from weasyprint import HTML
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-SECTIONS = ("New SSR (Parts 1–8)", "Legacy volume")
+SECTIONS = ("Standard Shooting Rules",)
 
 
 class _Loader(yaml.SafeLoader):
@@ -46,7 +46,7 @@ def nav_pages(nav, take=False):
 def render(rel):
     text = (DOCS / rel).read_text(encoding="utf-8")
     text = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S)
-    if rel == "legacy/rescinded.md" or rel.endswith("index.md"):
+    if rel in ("legacy/rescinded.md", "ssr/former-numbering.md") or rel.endswith("index.md"):
         return None
     md = markdown.Markdown(extensions=["attr_list", "md_in_html", "tables", "admonition", "toc"])
     body = md.convert(text)

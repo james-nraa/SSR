@@ -14,7 +14,7 @@ body:
     attributes:
       label: Rule number(s)
       description: The rule(s) affected. Paste the rule's link from the library if you can.
-      placeholder: "e.g. 24.9.8, or https://…/legacy/chapter-24-psr/#24.9.8"
+      placeholder: "e.g. 15.9.8, or https://…/ssr/chapter-15-precision-service-rifle-psr/#15.9.8"
     validations:
       required: true
   - type: dropdown
