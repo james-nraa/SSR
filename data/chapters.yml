@@ -1,0 +1,68 @@
+# Register of chapter numbers for each book in the library.
+#
+# The New SSR and the legacy volume number their chapters independently
+# (both have a Chapter 16, for example), so each book has its own register.
+# Chapter numbers are never reused. When a chapter is removed it stays here with
+# its status, so old references are detected and explained instead of silently
+# pointing at the wrong rule.
+#
+# status: active | rescinded | moved
+
+new-ssr:
+  chapters:
+    - {chapter: 1, title: "Intent of the Rules", status: active}
+    - {chapter: 2, title: "Safety – Applicable to All Disciplines", status: active}
+    - {chapter: 3, title: "Matches and Competitions", status: active}
+    - {chapter: 4, title: "NRAA Classification Rules", status: active}
+    - {chapter: 5, title: "Signalling and Scoring", status: active}
+    - {chapter: 6, title: "Target Dimensions", status: active}
+    - {chapter: 7, title: "Target Rifle [TR]", status: active}
+    - {chapter: 8, title: "F Class – Open [FO]", status: active}
+    - {chapter: 9, title: "F Class – TR [FTR]", status: active}
+    - {chapter: 10, title: "F Class Standard [FSTD]", status: active}
+    - {chapter: 11, title: "Match Rifle Target Shooting [MR]", status: active}
+    - {chapter: 12, title: "300M ISSF", status: active}
+    - {chapter: 13, title: "Sporter Class [SC]", status: active}
+    - {chapter: 14, title: "Service Rifle Shooting [SR]", status: active}
+    - {chapter: 15, title: "Precision Service Rifle [PSR]", status: active}
+    - {chapter: 16, title: "Run-sheets for Service Rifle and PSR", status: active}
+    - {chapter: 17, title: "Field Class Target Shooting [FCTS]", status: active}
+    - {chapter: 18, title: "Field Class Metal Plate [FCMPS]", status: active}
+    - {chapter: 19, title: "Run-sheets for Field Class Shooting", status: active}
+    - {chapter: 20, title: "Long Range Rimfire [LRF]", status: active}
+    - {chapter: 21, title: "Air Rifle", status: active}
+    - {chapter: 22, title: "Long Range Benchrest [LRB] – 600 & 1000 yds", status: active}
+    - {chapter: 23, title: "Short Range Benchrest [SRB] – 50 & 100 m", status: active}
+    - {chapter: 24, title: "Biathlon [BI]", status: active}
+    - {chapter: 25, title: "Long Range Black Powder [LRBP]", status: active}
+  appendices: [A, B, C, D, E, F, G, H]
+
+legacy:
+  chapters:
+    - {chapter: 1,  title: "Legacy chapter 1",  status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 2,  title: "Safety Rules and Control of Competitions", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 3,  title: "Target Rifle (TR) Rifles, Ammunition and Accessories", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 4,  title: "Legacy chapter 4",  status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 5,  title: "Legacy chapter 5",  status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 6,  title: "Legacy chapter 6",  status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 7,  title: "Legacy chapter 7",  status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 8,  title: "Legacy chapter 8",  status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 9,  title: "Legacy chapter 9",  status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 10, title: "Legacy chapter 10", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 11, title: "Legacy chapter 11", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 12, title: "Uniform Grading Rules (TR and F Class)", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Grading is now New SSR Part 1, Chapter 4."}
+    - {chapter: 13, title: "Targets and Scoring", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Targets are now New SSR Part 1, Chapter 6 and Appendices C–G. New SSR Chapter 13 is Sporter — a reference to 'Chapter 13 targets' is now ambiguous."}
+    - {chapter: 14, title: "Legacy chapter 14", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 15, title: "Legacy chapter 15", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 16, title: "Service Rifle Shooting", status: active}
+    - {chapter: 17, title: "Field & Rimfire Class Target Shooting", status: active}
+    - {chapter: 18, title: "Match Rifle", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 19, title: "Long Range Black Powder Target Shooting", status: active}
+    - {chapter: 20, title: "F Class", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 21, title: "Legacy chapter 21", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 22, title: "600 & 1000 Yard Global Bench Rest", status: active}
+    - {chapter: 23, title: "Sporter", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+    - {chapter: 24, title: "Precision Service Rifle", status: active}
+    - {chapter: 25, title: "Biathlon Rules for use on NRAA Ranges", status: active}
+    - {chapter: 26, title: "Legacy chapter 26", status: rescinded, since: "V8.0 (1 Jan 2026)", note: "Replaced by the New SSR (Parts 1–8)."}
+  appendices: ["3", "4a", "4b", "4c", "4d", "4e", "9", "10"]

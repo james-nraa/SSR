@@ -1,0 +1,46 @@
+name: Fetch source PDF
+
+# Downloads published SSR PDFs from the NRAA website so they can be imported.
+# Run from the Actions tab (Run workflow) with a URL, or push to a fetch-sources branch.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "URL of the SSR PDF on nraa.com.au"
+        required: true
+  push:
+    branches: ["fetch-sources"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+      - name: Download
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          mkdir pdf && cd pdf
+          if [ -n "$URL" ]; then urls="$URL"; else urls="
+            https://nraa.com.au/wp-content/uploads/2025/12/SSR-PART-1-7_-All-Chap_v2.0_Jan-26.pdf
+            https://nraa.com.au/wp-content/uploads/2025/12/SSR-V8.0_1-Jan-26.pdf"; fi
+          for u in $urls; do
+            curl -fsSL -A "Mozilla/5.0 (SSR library import)" -O "$u"
+          done
+          ls -la
+          sha256sum *.pdf | tee SHA256SUMS
+      - name: Commit PDFs to the fetch branch (temporary; branch is deleted after import)
+        if: github.event_name == 'push' && !contains(github.event.head_commit.message, '[fetched]')
+        run: |
+          mkdir -p sources && cp pdf/*.pdf pdf/SHA256SUMS sources/
+          git config user.name "ssr-library-bot"; git config user.email "ssr-library-bot@users.noreply.github.com"
+          git add -f sources && git commit -m "Fetched source PDFs [fetched]" && git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-pdfs
+          path: pdf/
+          retention-days: 7

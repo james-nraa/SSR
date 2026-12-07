@@ -1,0 +1,4 @@
+site/
+*.pdf
+__pycache__/
+.venv/

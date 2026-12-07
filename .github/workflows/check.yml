@@ -1,0 +1,58 @@
+name: Check rules
+
+# Runs on every proposal (pull request) and every change to main.
+# Fails if a change introduces a NEW broken reference, duplicate or numbering error,
+# and gives reviewers a PDF of the rules as they would read after the change.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Rule health check
+        id: health
+        run: |
+          set +e
+          python tools/check_rules.py --write-report | tee health.txt
+          status=${PIPESTATUS[0]}
+          {
+            echo "## Rule health check"
+            tail -n 4 health.txt
+            echo
+            sed -n '/^## /,$p' docs/review/health-check.md
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      - name: Build site (strict)
+        if: always()
+        run: mkdocs build --strict
+
+      - name: Build PDF preview
+        if: always()
+        run: python tools/build_pdf.py "SSR-preview.pdf" "Preview — ${GITHUB_HEAD_REF:-main} (not an approved edition)"
+
+      - name: Upload PDF preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SSR-preview-pdf
+          path: SSR-preview.pdf
+          retention-days: 30

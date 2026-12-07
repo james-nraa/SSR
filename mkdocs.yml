@@ -1,0 +1,144 @@
+site_name: NRAA Standard Shooting Rules
+site_description: The Standard Shooting Rules of the National Rifle Association of Australia, as a searchable library.
+site_author: National Rifle Association of Australia
+copyright: "&copy; National Rifle Association of Australia 1994&ndash;2027. For use by NRAA members and affiliated clubs (SSR Rule 1.1.2)."
+
+# Set these to the real repo once it exists on GitHub
+repo_url: https://github.com/james-nraa/SSR
+repo_name: james-nraa/SSR
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+    - content.action.edit
+    - content.action.view
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/file-document-edit-outline
+
+extra_css:
+  - assets/ssr.css
+
+extra:
+  version:
+    provider: mike
+    default: latest
+    alias: true
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: "¶"
+      toc_depth: 3
+
+hooks:
+  - tools/hooks.py
+
+plugins:
+  - search:
+      separator: '[\s\-]+|(?<!\d)\.(?!\d)'
+
+nav:
+  - Home: index.md
+  - Using the library:
+      - about/index.md
+      - Editions: about/editions.md
+      - Proposing a rule change: about/proposals.md
+  - New SSR (Parts 1–8):
+      - new-ssr/index.md
+      - "Part 1 — Safety and Control of Competitions":
+          - "Chapter 1 – Intent of the Rules": new-ssr/chapter-01-intent-of-the-rules.md
+          - "Chapter 2 – Safety – Applicable to All Disciplines": new-ssr/chapter-02-safety-applicable-to-all-disciplines.md
+          - "Chapter 3 – Matches and Competitions": new-ssr/chapter-03-matches-and-competitions.md
+          - "Chapter 4 – NRAA Classification Rules": new-ssr/chapter-04-nraa-classification-rules.md
+          - "Chapter 5 – Signalling and Scoring": new-ssr/chapter-05-signalling-and-scoring.md
+          - "Chapter 6 – Target Dimensions": new-ssr/chapter-06-target-dimensions.md
+      - "Part 2 — Long Range Target Shooting Disciplines (Centrefire)":
+          - "Chapter 7 – Target Rifle [TR]": new-ssr/chapter-07-target-rifle-tr.md
+          - "Chapter 8 – F Class – Open [FO]": new-ssr/chapter-08-f-class-open-fo.md
+          - "Chapter 9 – F Class – TR [FTR]": new-ssr/chapter-09-f-class-tr-ftr.md
+          - "Chapter 10 – F Class Standard [FSTD]": new-ssr/chapter-10-f-class-standard-fstd.md
+          - "Chapter 11 – Match Rifle Target Shooting [MR]": new-ssr/chapter-11-match-rifle-target-shooting-mr.md
+          - "Chapter 12 – 300M ISSF": new-ssr/chapter-12-300m-issf.md
+          - "Chapter 13 – Sporter Class [SC]": new-ssr/chapter-13-sporter-class-sc.md
+      - "Part 3 — Service Shooting Disciplines":
+          - "Chapter 14 – Service Rifle Shooting [SR]": new-ssr/chapter-14-service-rifle-shooting-sr.md
+          - "Chapter 15 – Precision Service Rifle [PSR]": new-ssr/chapter-15-precision-service-rifle-psr.md
+          - "Chapter 16 – Run-sheets for Service Rifle and PSR": new-ssr/chapter-16-run-sheets-for-service-rifle-and-psr.md
+      - "Part 4 — Field Class Shooting Disciplines":
+          - "Chapter 17 – Field Class Target Shooting [FCTS]": new-ssr/chapter-17-field-class-target-shooting-fcts.md
+          - "Chapter 18 – Field Class Metal Plate [FCMPS]": new-ssr/chapter-18-field-class-metal-plate-fcmps.md
+          - "Chapter 19 – Run-sheets for Field Class Shooting": new-ssr/chapter-19-run-sheets-for-field-class-shooting.md
+      - "Part 5 — Rimfire Target Shooting Disciplines":
+          - "Chapter 20 – Long Range Rimfire [LRF]": new-ssr/chapter-20-long-range-rimfire-lrf.md
+          - "Chapter 21 – Air Rifle": new-ssr/chapter-21-air-rifle.md
+      - "Part 6 — Benchrest Shooting Disciplines":
+          - "Chapter 22 – Long Range Benchrest [LRB] – 600 & 1000 yds": new-ssr/chapter-22-long-range-benchrest-lrb-600-1000-yds.md
+          - "Chapter 23 – Short Range Benchrest [SRB] – 50 & 100 m": new-ssr/chapter-23-short-range-benchrest-srb-50-100-m.md
+      - "Part 7 — Miscellaneous Disciplines":
+          - "Chapter 24 – Biathlon [BI]": new-ssr/chapter-24-biathlon-bi.md
+          - "Chapter 25 – Long Range Black Powder [LRBP]": new-ssr/chapter-25-long-range-black-powder-lrbp.md
+      - "Part 8 — Appendices":
+          - "Appendix A – Glossary": new-ssr/appendix-a-glossary.md
+          - "Appendix B – NRAA Incident Form": new-ssr/appendix-b-nraa-incident-form.md
+          - "Appendix C – Targets – ICFRA Dimensions for Long Range Shooting": new-ssr/appendix-c-targets-icfra-dimensions-for-long-range-shooting.md
+          - "Appendix D – Targets – Service Shooting": new-ssr/appendix-d-targets-service-shooting.md
+          - "Appendix E – Targets – Field Class": new-ssr/appendix-e-targets-field-class.md
+          - "Appendix F – Targets – Benchrest": new-ssr/appendix-f-targets-benchrest.md
+          - "Appendix G – Targets – Long Range Rimfire": new-ssr/appendix-g-targets-long-range-rimfire.md
+          - "Appendix H – Approved Rifles for Sporter – Production Class": new-ssr/appendix-h-approved-rifles-for-sporter-production-class.md
+  - Legacy volume:
+      - legacy/index.md
+      - Chapter 16 – Service Rifle: legacy/chapter-16-service-rifle.md
+      - Chapter 17 – Field & Rimfire: legacy/chapter-17-field-rimfire.md
+      - Chapter 19 – Long Range Black Powder: legacy/chapter-19-black-powder.md
+      - Chapter 22 – 600 & 1000 yd Benchrest: legacy/chapter-22-benchrest.md
+      - Chapter 24 – Precision Service Rifle: legacy/chapter-24-psr.md
+      - Chapter 25 – Biathlon: legacy/chapter-25-biathlon.md
+      - Appendices:
+          - Appendix 3 – Service Rifle range commands: legacy/appendix-3.md
+          - Appendix 4a – Field & Rimfire range orders: legacy/appendix-4a.md
+          - Appendix 4b – Field Class course of fire: legacy/appendix-4b.md
+          - Appendix 4c – Rimfire Class course of fire: legacy/appendix-4c.md
+          - Appendix 4d – FCTS & RCTS targets: legacy/appendix-4d.md
+          - Appendix 4e – Field & Rimfire grading: legacy/appendix-4e.md
+          - Appendix 9 – Approved Standard Class firearms: legacy/appendix-9.md
+          - Appendix 10 – Approved Sniper rifles: legacy/appendix-10.md
+      - Rescinded chapters: legacy/rescinded.md
+  - Review:
+      - Rule health check: review/health-check.md

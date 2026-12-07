@@ -1,0 +1,5 @@
+# Changes to the rules need a review from the Rules Committee.
+# Replace with the GitHub usernames of committee members, or an organisation team
+# such as @nraa/rules-committee once the repository is moved to an NRAA organisation.
+/docs/        @james-nraa
+/data/        @james-nraa

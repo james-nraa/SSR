@@ -1,0 +1,4 @@
+# Only needed to import a PDF edition (tools/import_pdf.py, tools/import_new_ssr.py)
+pdfplumber==0.11.10
+pypdf==6.17.0
+english-words==2.0.2

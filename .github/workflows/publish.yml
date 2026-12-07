@@ -1,0 +1,94 @@
+name: Publish
+
+# main            -> publishes the "draft" version of the site
+# release vX.Y    -> publishes edition X.Y, makes it the default ("latest"),
+#                    and attaches the edition PDF to the GitHub release.
+#
+# Publishing the website needs GitHub Pages turned on for this repository
+# (Settings -> Pages -> Deploy from branch -> gh-pages). Pages on a PRIVATE
+# repository needs a paid GitHub plan. Until Pages is available, set the
+# repository variable PUBLISH_SITE to "false": everything else still runs and the
+# built site + PDF are attached to each workflow run as downloads.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # mike needs the gh-pages branch
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Work out the edition
+        id: ed
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            tag="${{ github.event.release.tag_name }}"        # e.g. v9.0
+            echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+            echo "label=Edition ${tag#v} — ${{ github.event.release.name }}" >> "$GITHUB_OUTPUT"
+            echo "alias=latest" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=draft" >> "$GITHUB_OUTPUT"
+            echo "label=Draft as at $(date -u +%d\ %b\ %Y) — not an approved edition" >> "$GITHUB_OUTPUT"
+            echo "alias=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build site and PDF
+        run: |
+          mkdocs build --strict
+          python tools/build_pdf.py "site/SSR.pdf" "${{ steps.ed.outputs.label }}"
+          cp site/SSR.pdf "SSR-${{ steps.ed.outputs.version }}.pdf"
+
+      - name: Attach PDF to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "SSR-${{ steps.ed.outputs.version }}.pdf" --clobber
+
+      - name: Upload site and PDF (always available from the run page)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SSR-${{ steps.ed.outputs.version }}
+          path: |
+            site/
+            SSR-${{ steps.ed.outputs.version }}.pdf
+
+      - name: Publish to GitHub Pages (versioned)
+        if: vars.PUBLISH_SITE != 'false'
+        run: |
+          git config user.name  "ssr-library-bot"
+          git config user.email "ssr-library-bot@users.noreply.github.com"
+          git fetch origin gh-pages --depth=1 || true
+          # mike rebuilds the site into gh-pages; the PDF is added to that version afterwards
+          mike deploy --push --update-aliases "${{ steps.ed.outputs.version }}" ${{ steps.ed.outputs.alias }}
+          if [ "${{ steps.ed.outputs.alias }}" = "latest" ]; then
+            mike set-default --push latest
+          elif ! git ls-tree --name-only gh-pages | grep -qx latest; then
+            mike set-default --push draft   # until the first edition is released
+          fi
+          git checkout gh-pages
+          cp "SSR-${{ steps.ed.outputs.version }}.pdf" "${{ steps.ed.outputs.version }}/SSR.pdf"
+          git add -f "${{ steps.ed.outputs.version }}/SSR.pdf"
+          git commit -m "Add PDF for ${{ steps.ed.outputs.version }}" && git push origin gh-pages
