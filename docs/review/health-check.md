@@ -7,14 +7,14 @@ title: Rule health check
 This page is generated automatically every time the library is built. It lists rule-numbering
 and cross-reference problems that a reader of the PDF would only find by accident.
 
-**18 issue(s)** found, all already known (none new).
+**16 issue(s)** found, all already known (none new).
 
 !!! info "How to fix one"
     Click the page link, then the edit (pencil) icon at the top of the page. Fix the wording and
     propose the change. The check re-runs on every proposal; once fixed, the issue disappears from
     this list.
 
-## Reference to a rescinded or moved chapter (9)
+## Reference to a rescinded or moved chapter (8)
 
 | Where | Reference | Problem |
 |---|---|---|
@@ -25,14 +25,7 @@ and cross-reference problems that a reader of the PDF would only find by acciden
 | [Chapter 22, Rule 22.9](../legacy/chapter-22-benchrest.md#22.9) | `2.7.1.1` | Refers to 2.7.1.1, but legacy Chapter 2 (Safety Rules and Control of Competitions) was rescinded in V8.0 (1 Jan 2026). Replaced by the New SSR (Parts 1–8). |
 | [Chapter 24, Rule 24.4.3.1](../legacy/chapter-24-psr.md#24.4.3.1) | `3.5.2.4` | Refers to 3.5.2.4, but legacy Chapter 3 (Target Rifle (TR) Rifles, Ammunition and Accessories) was rescinded in V8.0 (1 Jan 2026). Replaced by the New SSR (Parts 1–8). |
 | [Chapter 24, Rule 24.4.3.2](../legacy/chapter-24-psr.md#24.4.3.2) | `3.5.2.4` | Refers to 3.5.2.4, but legacy Chapter 3 (Target Rifle (TR) Rifles, Ammunition and Accessories) was rescinded in V8.0 (1 Jan 2026). Replaced by the New SSR (Parts 1–8). |
-| [Chapter 24, Rule 24.9.8](../legacy/chapter-24-psr.md#24.9.8) | `25.3.7` | Refers to 25.3.7, but legacy Chapter 25 (Biathlon Rules for use on NRAA Ranges) was moved in V9.0 (1 Jan 2027). Moved to New SSR V3.0. |
 | [Chapter 24, Rule 24.21.1](../legacy/chapter-24-psr.md#24.21.1) | `Chapter 13` | Refers to Chapter 13 (Targets and Scoring), which was rescinded in V8.0 (1 Jan 2026). Targets are now New SSR Part 1, Chapter 6 and Appendices C–G. New SSR Chapter 13 is Sporter — a reference to 'Chapter 13 targets' is now ambiguous. |
-
-## Reference to a rule that does not exist (1)
-
-| Where | Reference | Problem |
-|---|---|---|
-| [Chapter 24, Rule 24.16.1](../legacy/chapter-24-psr.md#24.16.1) | `28.2` | Refers to 28.2, but there is no Chapter 28 in the library. |
 
 ## Duplicate rule number (5)
 
