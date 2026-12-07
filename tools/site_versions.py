@@ -105,6 +105,9 @@ def build_tree(dest, rules_from, presentation_from=None):
 
 
 STYLE_KEYS = ("theme", "extra_css", "extra_javascript", "extra")
+# files that give a version the current look and make it installable/offline
+STYLE_PATHS = ["docs/assets", "overrides", "tools/pwa_hook.py", "tools/sw_template.js"]
+STYLE_HOOKS = ["tools/pwa_hook.py"]
 
 
 def top_level_blocks(text):
@@ -126,9 +129,12 @@ def top_level_blocks(text):
 
 def restyle(tree, style_from="origin/main"):
     """Give a version that keeps its own pages the current look: logo, colours, fonts and
-    page scripts. Only the theme settings and docs/assets change; rule pages, navigation
-    and everything else stay exactly as released."""
-    sh("git", "checkout", style_from, "--", "docs/assets", cwd=tree)
+    page scripts, and the ability to install it as an app and read it offline. Only the
+    theme settings, docs/assets and those page tools change; rule pages, navigation and
+    everything else stay exactly as released."""
+    for path in STYLE_PATHS:
+        if sh("git", "cat-file", "-e", f"{style_from}:{path}", check=False, cwd=tree) == 0:
+            sh("git", "checkout", style_from, "--", path, cwd=tree)
     new, _ = top_level_blocks(sh("git", "show", f"{style_from}:mkdocs.yml", capture=True) + "\n")
     old, order = top_level_blocks((tree / "mkdocs.yml").read_text(encoding="utf-8"))
     for k in STYLE_KEYS:
@@ -136,6 +142,13 @@ def restyle(tree, style_from="origin/main"):
             if k not in old:
                 order.insert(order.index("theme") + 1 if "theme" in order else len(order), k)
             old[k] = new[k] if new[k].endswith("\n\n") else new[k] + "\n"
+    hooks = old.get("hooks", "hooks:\n")
+    for h in STYLE_HOOKS:
+        if (tree / h).exists() and h not in hooks:
+            hooks = hooks.rstrip("\n") + f"\n  - {h}\n\n"
+    if "hooks" not in old:
+        order.append("hooks")
+    old["hooks"] = hooks
     (tree / "mkdocs.yml").write_text("".join(old[k] for k in order), encoding="utf-8")
 
 
