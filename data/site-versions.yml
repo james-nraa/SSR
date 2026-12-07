@@ -1,0 +1,25 @@
+# Version numbers of the Standard Shooting Rules, as shown in the site's version menu.
+#
+#   V3.0        a release adopted by the Board
+#   V3.1, V3.2  each approved amendment after it (rulings, corrections, clarifications)
+#
+# Only changes to the rules change the number. Website and PDF improvements (layout,
+# links, previews) are applied to the published version without a new number.
+#
+# New versions need no entry here: publishing a GitHub release tagged v3.1 publishes V3.1.
+# This file records versions published before this numbering was adopted, the commit
+# their rules come from, and the old site names, which keep working as redirects.
+
+versions:
+  - version: "2.0"
+    title: "V2.0 — 1 Jan 2026 (New SSR + old SSR V8.0)"
+    rules_from: v2026-01
+    replaces: ["2026-01"]
+  - version: "2.1"
+    title: "V2.1 — 1 May 2026 (Rules Committee clarifications)"
+    rules_from: v2026-05
+    replaces: ["2026-05"]
+  - version: "3.0"
+    title: "V3.0 — 1 Jan 2027 (proposed): one book"
+    rules_from: v2027-01.3
+    replaces: ["2027-01", "2027-01.1", "2027-01.2", "2027-01.3"]

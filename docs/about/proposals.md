@@ -26,7 +26,7 @@ flowchart LR
    that can be accepted with one click, and approve or request changes. The rule health check runs
    automatically and blocks any change that introduces a broken reference.
 4. **Approve.** When the Board approves, the proposal is merged into the draft.
-5. **Release.** Approved changes are published together in the next edition (see [Editions](editions.md)).
+5. **Release.** Approved changes are published together in the next version, e.g. V3.1 (see [Versions](editions.md)).
 
 Every proposal, comment and decision is kept permanently, so the reason for any rule can be
 traced back to when and why it was made.

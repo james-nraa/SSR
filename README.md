@@ -3,8 +3,9 @@
 The Standard Shooting Rules kept as text, one page per chapter, instead of a PDF.
 The website, search and PDF are all generated from the files in `docs/`.
 
-> **Status:** demonstration. Published editions: 2026-01 (New SSR V2.0 + old SSR V8.0) and 2026-05
-> (Rules Committee clarifications). `main` is the draft of the single-book Standard Shooting Rules V3.0.
+> **Status:** demonstration. Published versions: V2.0 (1 Jan 2026), V2.1 (1 May 2026) and V3.0, the
+> proposed single book (1 Jan 2027). Version numbers change only when the rules do; see
+> `data/site-versions.yml`.
 > The PDFs published by the NRAA remain authoritative.
 
 ## What it does
@@ -29,6 +30,8 @@ docs/                 the rules (Markdown) and the about pages
   review/             health-check page (generated)
 data/chapters.yml     register of chapter numbers, including where each old chapter number went
 data/redirects.yml    old page addresses, so old links keep working
+data/site-versions.yml  rules versions published before V-numbering, and their old site names
+tools/site_versions.py  publishes the versions to the website (run by the Publish workflow)
 tools/check_rules.py  rule health check
 tools/build_pdf.py    PDF edition
 tools/import_new_ssr.py, tools/import_pdf.py  importers used for the 2026 editions (New SSR and old SSR PDFs)
