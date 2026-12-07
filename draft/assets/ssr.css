@@ -35,3 +35,10 @@ a.rule-num:target {
 .md-typeset p:has(> a.rule-num[data-depth="3"]) { margin-left: 1.2rem; }
 .md-typeset p:has(> a.rule-num[data-depth="4"]) { margin-left: 2.4rem; }
 .md-typeset p:has(> a.rule-num[data-depth="5"]) { margin-left: 3.6rem; }
+
+/* A reference still using old SSR numbering (listed by the rule health check) */
+.former-ref {
+  text-decoration: underline wavy var(--md-accent-fg-color);
+  text-underline-offset: 3px;
+  cursor: help;
+}
