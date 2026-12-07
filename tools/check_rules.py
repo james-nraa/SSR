@@ -31,8 +31,9 @@ DOCS = ROOT / "docs"
 BASELINE = ROOT / "tools" / "baseline.json"
 REGISTER = ROOT / "data" / "chapters.yml"
 
-BOOKS = {"new-ssr/": "new-ssr", "legacy/": "legacy"}
-BOOK_NAME = {"new-ssr": "New SSR", "legacy": "Legacy volume"}
+BOOKS = {"ssr/": "ssr"}
+BOOK_NAME = {"ssr": "SSR"}
+FORMER_REF = re.compile(r'<span class="former-ref"[^>]*>(.*?)</span>')
 # words just before a reference that mean it points into the legacy volume
 LEGACY_HINT = re.compile(r"(V[789]\.\d|existing|legacy|old)\W*(SSR\W*)?(Chapter|Rule|Appendix)?\W*$", re.I)
 
@@ -62,7 +63,7 @@ def pages():
     for p in sorted(DOCS.rglob("*.md")):
         rel = p.relative_to(DOCS).as_posix()
         # pages that describe the rules rather than state them are not checked
-        if book_of(rel) is None or rel.endswith("index.md") or rel == "legacy/rescinded.md":
+        if book_of(rel) is None or rel.endswith("index.md") or rel == "ssr/former-numbering.md" or "/rulings/" in rel:
             continue
         yield rel, p.read_text(encoding="utf-8")
 
@@ -85,33 +86,31 @@ def body_lines(text):
 
 def run():
     reg = load_register()
-    active, inactive, appendices = {}, {}, {}
-    for book, data in reg.items():
-        active[book] = {str(c["chapter"]): c for c in data["chapters"] if c["status"] == "active"}
-        inactive[book] = {str(c["chapter"]): c for c in data["chapters"] if c["status"] != "active"}
-        appendices[book] = {str(a) for a in data.get("appendices", [])}
+    book = "ssr"
+    active = {str(c["chapter"]): c for c in reg["ssr"]["chapters"] if c["status"] == "active"}
+    appendices = {str(a).lower() for a in reg["ssr"].get("appendices", [])}
+    former = {str(c["chapter"]): c for c in reg.get("former", {}).get("chapters", [])}
 
-    defined = defaultdict(list)  # (book, num) -> [(page, line)]
-    order = defaultdict(list)    # (book, chapter) -> [(num, page, line)]
+    defined = defaultdict(list)  # num -> [(page, line)]
+    order = defaultdict(list)    # chapter -> [(num, page, line)]
     texts = {}
     for rel, text in pages():
         texts[rel] = text
-        book = book_of(rel)
         for i, ln in body_lines(strip_code(text)):
             for m in RULE_DEF.finditer(ln):
                 num = m.group(1)
                 if ln.startswith("#") or "rule-num" in ln:
-                    defined[(book, num)].append((rel, i))
-                    order[(book, num.split(".")[0])].append((num, rel, i))
+                    defined[num].append((rel, i))
+                    order[num.split(".")[0]].append((num, rel, i))
 
-    def exists(book, num):
-        return (book, num) in defined or any(b == book and d.startswith(num + ".") for b, d in defined)
+    def exists(num):
+        return num in defined or any(d.startswith(num + ".") for d in defined)
 
     issues = []
 
     def containing_rule(rel, line):
         best = None
-        for (_, num), where in defined.items():
+        for num, where in defined.items():
             for r, i in where:
                 if r == rel and i <= line and (best is None or i > best[1]):
                     best = (num, i)
@@ -121,7 +120,7 @@ def run():
         issues.append({"kind": kind, "page": rel, "line": line, "ref": ref, "message": msg,
                        "rule": containing_rule(rel, line)})
 
-    for (book, num), where in defined.items():
+    for num, where in defined.items():
         if len(where) > 1:
             for rel, i in where[1:]:
                 add("duplicate", rel, i, num, f"Rule {num} is defined more than once (first at {where[0][0]} line {where[0][1]}).")
@@ -134,58 +133,45 @@ def run():
             if key(b) < key(a):
                 add("sequence", rel, i, b, f"Rule {b} appears after {a} — numbering is out of order.")
 
-    def target_book(here, plain, start):
-        before = plain[max(0, start - 40):start]
-        if here == "new-ssr" and LEGACY_HINT.search(before):
-            return "legacy"
-        return here
-
-    def explain(book, chap):
-        c = inactive[book][chap]
-        return f"{BOOK_NAME[book]} Chapter {chap} ({c['title']}) was {c['status']} in {c['since']}. {c.get('note', '')}".strip()
+    def explain_former(ref):
+        m = re.search(r"(\d{1,2})", ref)
+        c = former.get(m.group(1)) if m else None
+        if not c:
+            return f"Uses old SSR numbering ({ref}); there was no such chapter."
+        if c["status"] == "renumbered":
+            return f"Uses old SSR numbering ({ref}): old Chapter {c['chapter']} ({c['title']}) is now Chapter {c['now']}."
+        return (f"Uses old SSR numbering ({ref}): old Chapter {c['chapter']} ({c['title']}) was rescinded in {c['since']}. "
+                f"{c.get('note', '')}").strip()
 
     for rel, text in texts.items():
-        here = book_of(rel)
         for i, ln in body_lines(strip_code(text)):
-            if ln.startswith("#"):
-                continue
-            plain = re.sub(r"<[^>]+>", " ", ln)
+            if ln.startswith("#") or "Formerly SSR" in ln:
+                continue  # headings, and provenance notes such as "Formerly SSR V8.0 Appendix 4b"
+            for m in FORMER_REF.finditer(ln):
+                add("former", rel, i, m.group(1), explain_former(m.group(1)) + " Needs rewording to the current numbering.")
+            plain = FORMER_REF.sub(" ", ln)
+            plain = re.sub(r"<[^>]+>", " ", plain)
             plain = re.sub(r"\]\([^)]*\)", "]", plain)
             for m in REF.finditer(plain):
                 if re.search(r"score\s+of\s*$", plain[:m.start("num")], re.I):
                     continue  # "a score of 50.7" is a score, not a rule
-                book = target_book(here, plain, m.start("num"))
                 nums = [m.group("num")]
                 if m.group("range"):
                     nums.append(re.sub(r"^[–-]\s?", "", m.group("range")))
                 for num in nums:
                     chap = num.split(".")[0]
-                    if exists(book, num):
+                    if exists(num):
                         continue
-                    if chap in inactive[book]:
-                        add("rescinded", rel, i, num, f"Refers to {num}, but {explain(book, chap)}")
-                    elif chap in active[book]:
-                        add("missing", rel, i, num, f"Refers to {num}, which does not exist in {BOOK_NAME[book]} Chapter {chap}.")
+                    if chap in active:
+                        add("missing", rel, i, num, f"Refers to {num}, which does not exist in Chapter {chap}.")
                     else:
-                        add("missing", rel, i, num, f"Refers to {num}, but there is no Chapter {chap} in the {BOOK_NAME[book]}.")
+                        add("missing", rel, i, num, f"Refers to {num}, but there is no Chapter {chap}.")
             for m in CHAP_REF.finditer(plain):
-                book = target_book(here, plain, m.start())
-                chap = m.group(1)
-                if chap in inactive[book]:
-                    add("rescinded", rel, i, f"Chapter {chap}", f"Refers to Chapter {chap}, but {explain(book, chap)}")
-                elif chap not in active[book]:
-                    add("missing", rel, i, f"Chapter {chap}", f"Refers to Chapter {chap}, which does not exist in the {BOOK_NAME[book]}.")
+                if m.group(1) not in active:
+                    add("missing", rel, i, f"Chapter {m.group(1)}", f"Refers to Chapter {m.group(1)}, which does not exist.")
             for m in APP_REF.finditer(plain):
-                app = m.group(1)
-                if app.isalpha():
-                    book = "new-ssr"
-                elif here == "legacy" or LEGACY_HINT.search(plain[max(0, m.start() - 40):m.start()]):
-                    book = "legacy"
-                else:
-                    book = here  # a numbered appendix cited in the New SSR, whose appendices are lettered
-                if app.lower() not in {a.lower() for a in appendices[book]}:
-                    add("missing", rel, i, m.group(0), f"Refers to {m.group(0)}, which does not exist in the {BOOK_NAME[book]}"
-                        + (" (its appendices are lettered A–H; the glossary is Appendix A)." if book == "new-ssr" else "."))
+                if m.group(1).lower() not in appendices:
+                    add("missing", rel, i, m.group(0), f"Refers to {m.group(0)}, which does not exist (appendices are lettered A–N; the glossary is Appendix A).")
 
     seen, unique = set(), []
     for it in issues:
@@ -204,6 +190,7 @@ def fingerprint(it):
 LABEL = {
     "duplicate": "Duplicate rule number",
     "sequence": "Numbering out of order",
+    "former": "Reference using old SSR numbering",
     "rescinded": "Reference to a rescinded or moved chapter",
     "missing": "Reference to a rule that does not exist",
 }
@@ -232,7 +219,7 @@ def write_report(issues, new):
     by_kind = defaultdict(list)
     for it in issues:
         by_kind[it["kind"]].append(it)
-    for kind in ("rescinded", "missing", "duplicate", "sequence"):
+    for kind in ("former", "rescinded", "missing", "duplicate", "sequence"):
         items = by_kind.get(kind)
         if not items:
             continue

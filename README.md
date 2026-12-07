@@ -3,8 +3,8 @@
 The Standard Shooting Rules kept as text, one page per chapter, instead of a PDF.
 The website, search and PDF are all generated from the files in `docs/`.
 
-> **Status:** demonstration. Contains the 1 January 2026 edition (New SSR V2.0 and legacy volume
-> V8.0), imported from the published PDFs, with proposed changes on `main` (the draft).
+> **Status:** demonstration. Published editions: 2026-01 (New SSR V2.0 + old SSR V8.0) and 2026-05
+> (Rules Committee clarifications). `main` is the draft of the single-book Standard Shooting Rules V3.0.
 > The PDFs published by the NRAA remain authoritative.
 
 ## What it does
@@ -24,14 +24,15 @@ The website, search and PDF are all generated from the files in `docs/`.
 
 ```
 docs/                 the rules (Markdown) and the about pages
-  new-ssr/            New SSR Parts 1–8: Chapters 1–25 and Appendices A–H
-  legacy/             legacy volume: chapters not yet rewritten, and their appendices
+  ssr/                Standard Shooting Rules: Chapters 1–25, Appendices A–N, rulings
+  about/, review/     how the library works; generated rule health check
   review/             health-check page (generated)
-data/chapters.yml     register of chapter numbers for each book: active, rescinded or moved
+data/chapters.yml     register of chapter numbers, including where each old chapter number went
+data/redirects.yml    old page addresses, so old links keep working
 tools/check_rules.py  rule health check
 tools/build_pdf.py    PDF edition
-tools/import_new_ssr.py  importer used to create docs/new-ssr from the New SSR PDF
-tools/import_pdf.py   importer used to create docs/legacy from the legacy-volume PDF
+tools/import_new_ssr.py, tools/import_pdf.py  importers used for the 2026 editions (New SSR and old SSR PDFs)
+tools/merge_v3.py     one-off merge of the old SSR chapters into the single V3.0 book
 .github/workflows/fetch-source.yml  downloads a published SSR PDF from nraa.com.au for import
 .github/              proposal form, PR checklist, CI workflows
 ```
