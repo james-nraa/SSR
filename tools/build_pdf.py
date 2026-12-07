@@ -65,7 +65,7 @@ CSS = """
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt sans-serif; color: #555; } }
 @page :first { @bottom-left { content: none } @bottom-right { content: none } }
 body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; line-height: 1.35; }
-h1 { font-size: 16pt; page-break-before: always; border-bottom: 2px solid #333; padding-bottom: 4pt; }
+h1 { font-size: 16pt; page-break-before: always; color: #131e35; border-bottom: 2px solid #008948; padding-bottom: 4pt; }
 h2 { font-size: 12pt; margin-top: 14pt; } h3 { font-size: 10.5pt; } h4 { font-size: 10pt; }
 h2, h3, h4 { page-break-after: avoid; }
 a { color: inherit; text-decoration: none; }
@@ -75,7 +75,9 @@ table { border-collapse: collapse; width: 100%; font-size: 7.5pt; }
 th, td { border: 1px solid #999; padding: 2pt 3pt; vertical-align: top; }
 th { background: #eee; } tr { page-break-inside: avoid; }
 img { max-width: 48%; }
-.cover { text-align: center; padding-top: 70mm; page-break-after: always; }
+.cover { text-align: center; padding-top: 35mm; page-break-after: always; }
+.cover .logo { width: 70mm; margin-bottom: 14mm; }
+.cover h1 { color: #131e35; border-bottom: 3px solid #ffcb05 !important; display: inline-block; padding-bottom: 4pt; }
 .cover h1 { page-break-before: avoid; border: none; font-size: 26pt; }
 .toc h2 { page-break-before: always; } .toc ul { list-style: none; padding-left: 0; } .toc li { margin: 3pt 0; }
 .toc a::after { content: leader(".") target-counter(attr(href), page); }
@@ -97,7 +99,7 @@ def main():
         toc.append(f'<li><a href="#{anchor}">{title}</a></li>')
         parts.append(f'<section id="{anchor}">{body}</section>')
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><title>NRAA SSR — {html.escape(edition)}</title></head><body>
-<div class="cover"><h1>STANDARD SHOOTING RULES</h1>
+<div class="cover"><img class="logo" src="assets/brand/nraa-logo.png" alt="NRAA"><h1>STANDARD SHOOTING RULES</h1>
 <p style="font-size:13pt">National Rifle Association of Australia</p>
 <p style="font-size:12pt">{html.escape(edition)}</p>
 <p style="margin-top:60mm; font-size:8pt">Generated from the SSR library on {date.today():%d %B %Y}.<br>
