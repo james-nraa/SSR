@@ -55,6 +55,12 @@ source_pages: "60-63"
 
 <a class="rule-num" id="8.6.1" href="#8.6.1" data-depth="2">8.6.1</a> The F/O rifle may be supported by a front rest or bag, which may be fully adjustable for position but may not provide a positive mechanical method for returning the rifle to its point of aim for the previous shot. The area of contact between the front bag and the rifle fore-end will not exceed 76mm x 76mm. The F/O front rest may be employed for either the rifle's fore-end or for the competitor's forward hand. If attached, clamped or held onto the rifle in any way, a front rest must be included in the rifle's overall weight. The front rest may have up to three "feet". Each such "foot" may terminate in a spike, which may be pressed into the ground by up to 50mm (about 2") provided this causes no significant permanent harm or indentation to the FP.
 
+!!! info "Rules Committee clarification — 1 May 2026"
+    Shooters and Officials should apply the ICFRA 2023 wording of this rule. If a bag is not used with
+    the front rest, any material (e.g. Teflon, nylon, carpet) may be used between rifle and rest, provided
+    there are no rollers, moving parts or mechanical devices and it gives no positive mechanical return to
+    the point of aim. [Read the clarification](rulings/2026-05-01-rule-8-6-1.md).
+
 <a class="rule-num" id="8.6.2" href="#8.6.2" data-depth="2">8.6.2</a> No portion of the rifle's butt or pistol grip may rest on the ground or on any hard surface.
 
 <a class="rule-num" id="8.6.3" href="#8.6.3" data-depth="2">8.6.3</a> Rifles may additionally be supported by a rear bag which may be appropriately shaped but may not be attached, clamped or held onto the rifle in any way, nor may it be placed on or in a mechanically adjustable base. The rear bag may not be joined to the front rest/bipod, nor may it be spiked to the ground. Use of a Donut Bag under the rear bag is permitted.

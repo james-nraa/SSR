@@ -122,6 +122,10 @@ nav:
           - "Appendix F – Targets – Benchrest": new-ssr/appendix-f-targets-benchrest.md
           - "Appendix G – Targets – Long Range Rimfire": new-ssr/appendix-g-targets-long-range-rimfire.md
           - "Appendix H – Approved Rifles for Sporter – Production Class": new-ssr/appendix-h-approved-rifles-for-sporter-production-class.md
+      - Rulings and clarifications:
+          - new-ssr/rulings/index.md
+          - "1 May 2026 – Rule 8.6.1 F/O front rests": new-ssr/rulings/2026-05-01-rule-8-6-1.md
+          - "1 May 2026 – Amended Annex H": new-ssr/rulings/2026-05-01-annex-h.md
   - Legacy volume:
       - legacy/index.md
       - Chapter 16 – Service Rifle: legacy/chapter-16-service-rifle.md

@@ -15,6 +15,11 @@ source_pages: "117-118"
 
 4. The table below is the definitive list for Approved Rifles in Sporter Class.
 
+!!! info "Amended 1 May 2026"
+    Serial 14 reflects the *Amended Annex H for Rifles* issued by the Rules, Safety & Technical Committee on
+    1 May 2026. See the [amendment and common questions](rulings/2026-05-01-annex-h.md), including re-barrelling,
+    clone actions and aftermarket bolts.
+
 | Serial | Rule category | Sporter – Production (SP) | Sporter Open (SO) |
 |---|---|---|---|
 | 1 | Purpose / Intent | Class for commercially available sporting/ hunting/varmint rifles | Class for commercially available sporting/ hunting/varmint rifles, with permitted modifications |
@@ -30,4 +35,4 @@ source_pages: "117-118"
 | 11 | Rear Support | 1kg, no ears, mouldable by hand | 1kg, no ears, mouldable by hand |
 | 12 | Electronics | No electronic levellers. No wind readers. No chronographs | No electronic levellers. No wind readers. No chronographs |
 | 13 | Optics | Any scope but must run max 25× in competition. A competitor found to be using magnification greater than 25X, in the first instance shall result in a deduction of score equal to the Value of One (1) shot in accordance with Rule 3.24. Subsequent breaches shall result in disallowance of score. | Any scope but must run max 25× in competition. A competitor found to be using magnification greater than 25X, in the first instance shall result in a deduction of score equal to the Value of One (1) shot in accordance with Rule 3.24. Subsequent breaches shall result in disallowance of score. |
-| 14 | Approved makes of commercially sold rifles. Makes not on this list are still permitted on NRAA Ranges for use in events other than Open Competition. | Anschutz<br>Bergara<br>Browning<br>CZ (Česká zbrojovka)<br>Franchi<br>Howa (+ CMC Mountaineer)<br>Kimber Rifles<br>Lithgow Arms<br>Marlin<br>Mauser<br>Mossberg<br>Remington<br>Ruger<br>Sako (Carbon and TRG models are not allowed)<br>Savage Arms (Elite Precision models are not allowed)<br>Sauer<br>Steyr Arms<br>Tikka<br>Weatherby<br>Wedgetail Industries<br>Winchester | Aero<br>Accuracy International<br>Anschutz<br>Bergara<br>Blaser<br>Browning<br>Christensen Arms<br>CZ (Česká zbrojovka)<br>Franchi<br>Hardy Rifles<br>Howa (+ CMC Mountaineer)<br>Keppeler Rifles<br>Kimber Rifles<br>Lithgow Arms<br>Marlin<br>Mauser<br>Mossberg<br>Remington<br>Ruger<br>Sako<br>Savage Arms<br>Sauer<br>Steyr Arms<br>Tikka<br>Weatherby<br>Wedgetail Industries<br>Winchester |
+| <span id="serial-14"></span>14 | Approved makes of commercially sold rifles. Makes not on this list are still permitted on NRAA Ranges for use in events other than Competition. | Anschutz<br>Bergara<br>Browning<br>Carl Gustaf / Husqvarna Model 1900<br>CZ (Česká zbrojovka)<br>Franchi<br>Howa (+ CMC Mountaineer)<br>Kimber Rifles<br>Lithgow Arms<br>Marlin<br>Mauser<br>Mossberg<br>Remington<br>Ruger<br>Sabatti Sapphire Long Range<br>Sako (Carbon and TRG models are not allowed)<br>Savage Arms (Elite Precision models are not allowed)<br>Sauer<br>Steyr Arms<br>Tikka<br>Weatherby<br>Wedgetail Industries<br>Winchester | Aero<br>Accuracy International<br>Anschutz<br>Bergara<br>Blaser<br>Browning<br>Christensen Arms<br>CZ (Česká zbrojovka)<br>Franchi<br>Hardy Rifles<br>Howa (+ CMC Mountaineer)<br>Keppeler Rifles<br>Kimber Rifles<br>Lithgow Arms<br>Marlin<br>Mauser<br>Mossberg<br>Remington<br>Ruger<br>Sako<br>Savage Arms<br>Sauer<br>Steyr Arms<br>Tikka<br>Weatherby<br>Wedgetail Industries<br>Winchester |
