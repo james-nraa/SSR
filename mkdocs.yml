@@ -47,6 +47,9 @@ theme:
     repo: fontawesome/brands/github
     edit: material/file-document-edit-outline
 
+extra_javascript:
+  - assets/js/rule-preview.js
+
 extra_css:
   - assets/brand/nraa.css
   - assets/ssr.css
