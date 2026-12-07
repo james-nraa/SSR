@@ -13,7 +13,7 @@
       
       
       
-        <link rel="prev" href="../editions/">
+        <link rel="prev" href="../install/">
       
       
         <link rel="next" href="../../ssr/">
@@ -63,6 +63,16 @@
 
     
     
+  
+  <!-- Install as an app (Add to Home Screen) and offline use: see tools/pwa_hook.py -->
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#131e35">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NRAA SSR">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   </head>
   
   
@@ -408,6 +418,8 @@
       
         
       
+        
+      
     
     
     
@@ -480,6 +492,34 @@
     
   
     Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install on your phone
   
 
     
@@ -2732,7 +2772,7 @@ traced back to when and why it was made.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../editions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Versions">
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Install on your phone">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2742,7 +2782,7 @@ traced back to when and why it was made.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Versions
+                Install on your phone
               </div>
             </div>
           </a>
@@ -2802,6 +2842,8 @@ traced back to when and why it was made.</p>
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../assets/js/rule-preview.js"></script>
+      
+        <script src="../../assets/js/pwa.js"></script>
       
     
   </body>

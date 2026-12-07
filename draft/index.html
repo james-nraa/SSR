@@ -61,6 +61,16 @@
 
     
     
+  
+  <!-- Install as an app (Add to Home Screen) and offline use: see tools/pwa_hook.py -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#131e35">
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NRAA SSR">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   </head>
   
   
@@ -475,6 +485,8 @@
       
         
       
+        
+      
     
     
     
@@ -544,6 +556,34 @@
     
   
     Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="about/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install on your phone
   
 
     
@@ -2712,6 +2752,8 @@ authoritative text.</p>
 <li><strong>Every rule has its own link.</strong> Click a rule number to get a link straight to it, e.g.
   <a href="ssr/chapter-04-nraa-classification-rules/#4.5.2"><code>.../chapter-04-nraa-classification-rules/#4.5.2</code></a>. Paste that link into an email, a match
   program or a protest ruling.</li>
+<li><strong>On your phone, even with no signal.</strong> <a href="about/install/">Install the rules</a> like an app: every page
+  is saved on the device, so they open at the range without reception.</li>
 <li><strong>References are links.</strong> Wherever a rule mentions another rule, chapter or appendix ("as per
   Rule 3.24.5", "see Chapter 4"), the reference links straight to it, on the site and in the PDF.</li>
 <li><strong>Versions:</strong> the version menu at the top switches between V3.0, V2.1, V2.0 and the draft, so you
@@ -2828,6 +2870,8 @@ authoritative text.</p>
       <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="assets/js/rule-preview.js"></script>
+      
+        <script src="assets/js/pwa.js"></script>
       
     
   </body>
