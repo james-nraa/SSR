@@ -1,0 +1,3 @@
+# Only needed to re-run the one-off PDF import (tools/import_pdf.py)
+pdfplumber==0.11.10
+pypdf==6.17.0

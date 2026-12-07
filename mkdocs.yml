@@ -1,0 +1,101 @@
+site_name: NRAA Standard Shooting Rules
+site_description: The Standard Shooting Rules of the National Rifle Association of Australia, as a searchable library.
+site_author: National Rifle Association of Australia
+copyright: "&copy; National Rifle Association of Australia 1994&ndash;2027. For use by NRAA members and affiliated clubs (SSR Rule 1.1.2)."
+
+# Set these to the real repo once it exists on GitHub
+repo_url: https://github.com/james-nraa/SSR
+repo_name: james-nraa/SSR
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+    - content.action.edit
+    - content.action.view
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/file-document-edit-outline
+
+extra_css:
+  - assets/ssr.css
+
+extra:
+  version:
+    provider: mike
+    default: latest
+    alias: true
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: "¶"
+      toc_depth: 3
+
+hooks:
+  - tools/hooks.py
+
+plugins:
+  - search:
+      separator: '[\s\-]+|(?<!\d)\.(?!\d)'
+
+nav:
+  - Home: index.md
+  - Using the library:
+      - about/index.md
+      - Editions: about/editions.md
+      - Proposing a rule change: about/proposals.md
+  - New SSR (Parts 1–8):
+      - new-ssr/index.md
+  - Legacy volume (V9.0):
+      - legacy/index.md
+      - Chapter 16 – Service Rifle: legacy/chapter-16-service-rifle.md
+      - Chapter 17 – Field & Rimfire: legacy/chapter-17-field-rimfire.md
+      - Chapter 22 – 600 & 1000 yd Benchrest: legacy/chapter-22-benchrest.md
+      - Chapter 24 – Precision Service Rifle: legacy/chapter-24-psr.md
+      - Appendices:
+          - Appendix 3 – Service Rifle range commands: legacy/appendix-3.md
+          - Appendix 4a – Field & Rimfire range orders: legacy/appendix-4a.md
+          - Appendix 4b – Field Class course of fire: legacy/appendix-4b.md
+          - Appendix 4c – Rimfire Class course of fire: legacy/appendix-4c.md
+          - Appendix 4d – FCTS & RCTS targets: legacy/appendix-4d.md
+          - Appendix 4e – Field & Rimfire grading: legacy/appendix-4e.md
+          - Appendix 9 – Approved Standard Class firearms: legacy/appendix-9.md
+          - Appendix 10 – Approved Sniper rifles: legacy/appendix-10.md
+      - Rescinded chapters: legacy/rescinded.md
+  - Review:
+      - Rule health check: review/health-check.md

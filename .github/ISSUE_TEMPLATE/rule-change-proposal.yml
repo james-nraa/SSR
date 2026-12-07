@@ -1,0 +1,66 @@
+name: Rule change proposal
+description: Propose a change to the Standard Shooting Rules (Part 1, Rule 1.6.2)
+title: "[Proposal] Rule "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a change to the SSR. Rule 1.6.2 asks for the problem with the
+        existing rule **and** the recommended rewording, submitted through your State or
+        Territory Association.
+  - type: input
+    id: rules
+    attributes:
+      label: Rule number(s)
+      description: The rule(s) affected. Paste the rule's link from the library if you can.
+      placeholder: "e.g. 24.9.8, or https://…/legacy/chapter-24-psr/#24.9.8"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of change
+      options:
+        - Correction (typo, wrong reference, numbering) — no change in meaning
+        - Clarification — wording only, intent unchanged
+        - Substantive — changes what competitors or officials must do
+        - New rule or chapter
+        - Rescind a rule
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem with the existing rule
+    validations:
+      required: true
+  - type: textarea
+    id: wording
+    attributes:
+      label: Proposed wording
+      description: The rule as it should read after the change.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Reason and impact
+      description: Why the change is needed; who is affected (disciplines, clubs, systems such as OPMP grading); safety or Police range approval implications.
+  - type: dropdown
+    id: submitter
+    attributes:
+      label: Submitted by / on behalf of
+      options:
+        - A State or Territory Association (name it below)
+        - NRAA Rules Committee
+        - NRAA Board
+        - Other (say below)
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Association, name and role of person submitting
+    validations:
+      required: true
