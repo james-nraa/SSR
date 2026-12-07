@@ -29,8 +29,9 @@ National Rifle Association of Australia
   program or a protest ruling.
 - **References are links.** Wherever a rule mentions another rule, chapter or appendix ("as per
   Rule 3.24.5", "see Chapter 4"), the reference links straight to it, on the site and in the PDF.
-- **Editions:** the version menu at the top switches between published editions, so you can always
-  see the rules that applied on a given date.
+- **Versions:** the version menu at the top switches between V3.0, V2.1, V2.0 and the draft, so you
+  can always see the rules that applied on a given date. The number changes only when the rules do
+  ([how versions work](about/editions.md)).
 - **PDF:** <a href="SSR.pdf">download this version as a PDF</a>. The PDF is generated from these
   pages on every change, so it always matches; each published edition also keeps its own PDF.
 

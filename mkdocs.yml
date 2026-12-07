@@ -86,7 +86,7 @@ nav:
   - Home: index.md
   - Using the library:
       - about/index.md
-      - Editions: about/editions.md
+      - Versions: about/editions.md
       - Proposing a rule change: about/proposals.md
   - Standard Shooting Rules:
       - ssr/index.md
