@@ -141,7 +141,7 @@ def run():
         if c["status"] == "renumbered":
             return f"Uses old SSR numbering ({ref}): old Chapter {c['chapter']} ({c['title']}) is now Chapter {c['now']}."
         return (f"Uses old SSR numbering ({ref}): old Chapter {c['chapter']} ({c['title']}) was rescinded in {c['since']}. "
-                f"{c.get('note', '')}").strip()
+                f"{re.sub(r'<[^>]+>', '', c.get('note', ''))}").strip()
 
     for rel, text in texts.items():
         for i, ln in body_lines(strip_code(text)):

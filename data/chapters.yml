@@ -1,9 +1,11 @@
 # Register of chapter numbers.
 #
 # ssr:    the chapters and appendices of the Standard Shooting Rules.
-# former: chapter numbers used by the old SSR (V7.3 / V8.0 / V9.0 legacy volume).
-#         Each is either renumbered into the SSR or rescinded. Numbers are never reused, so
-#         references using the old numbering are detected and explained.
+# former: chapter and appendix numbers used by the old SSR (V7.3 / V8.0 / V9.0 draft):
+#         each was rescinded or renumbered into the SSR, with the date. Numbers are never
+#         reused, so references using the old numbering are detected and explained.
+#         docs/ssr/former-numbering.md is generated from this section
+#         (python tools/build_former_page.py).
 
 ssr:
   chapters:
@@ -100,147 +102,246 @@ ssr:
 former:
   chapters:
   - chapter: 1
-    title: Legacy chapter 1
+    title: Introduction
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 2
-    title: Safety Rules and Control of Competitions
+    title: Safety Rules and Control of Competition
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Safety is now Chapter 2.
+    date: '2026-01-01'
   - chapter: 3
-    title: Target Rifle (TR) Rifles, Ammunition and Accessories
+    title: Target Rifle [TR] – Rifles, Ammunition & Accessories
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Target Rifle is now Chapter 7.
+    date: '2026-01-01'
   - chapter: 4
-    title: Legacy chapter 4
+    title: Shooting Procedures
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 5
-    title: Legacy chapter 5
+    title: Range Officer, Butts Officer & Staff Instructions
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 6
-    title: Legacy chapter 6
+    title: Scoring – Rules for Scorers & Check Scorers
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 7
-    title: Legacy chapter 7
+    title: Tie Regulations
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 8
-    title: Legacy chapter 8
+    title: Offences
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 9
-    title: Legacy chapter 9
+    title: Penalties
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 10
-    title: Legacy chapter 10
+    title: Protests and Appeals
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 11
-    title: Legacy chapter 11
+    title: Miscellaneous
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 12
-    title: Uniform Grading Rules (TR and F Class)
+    title: Uniform Grading Rules
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Grading is now Part 1, Chapter 4.
+    note: Grading is now Chapter 4.
+    date: '2026-01-01'
   - chapter: 13
-    title: Targets and Scoring
+    title: Targets
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Targets are now Part 1, Chapter 6 and Appendices C–G. Chapter 13 is Sporter — a reference to 'Chapter 13 targets' is now ambiguous.
+    note: Targets are now Chapter 6 and Appendices C–G. (Chapter 13 is now Sporter, so an old reference to <span class="no-ref">Chapter 13</span> for targets is ambiguous.)
+    date: '2026-01-01'
   - chapter: 14
-    title: Legacy chapter 14
+    title: Range Equipment
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 15
-    title: Legacy chapter 15
+    title: Target Rifle – Optical Class [OC]
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   - chapter: 16
-    title: Service Rifle Shooting
+    title: Service Rifle Target Shooting
     status: renumbered
     now: 14
     since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
   - chapter: 17
-    title: Field & Rimfire Class Target Shooting
+    title: Field & Rimfire Class Target Shooting [FCTS & RCTS]
     status: renumbered
     now: 17
     since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
   - chapter: 18
-    title: Match Rifle
+    title: Match Rifle Target Shooting [MR]
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Match Rifle is now Chapter 11.
+    date: '2026-01-01'
   - chapter: 19
     title: Long Range Black Powder Target Shooting
     status: renumbered
     now: 25
     since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
   - chapter: 20
-    title: F Class
+    title: F Class Target Shooting [FC]
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: F Class is now Chapters 8–10.
+    date: '2026-01-01'
   - chapter: 21
-    title: Legacy chapter 21
+    title: 300m ISSF
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: 300m ISSF is now Chapter 12.
+    date: '2026-01-01'
   - chapter: 22
-    title: 600 & 1000 Yard Global Bench Rest
+    title: 600 & 1000 Yd Global Bench Rest
     status: renumbered
     now: 22
     since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
   - chapter: 23
-    title: Sporter
+    title: Sporter Discipline
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Sporter is now Chapter 13.
+    date: '2026-01-01'
   - chapter: 24
     title: Precision Service Rifle
     status: renumbered
     now: 15
     since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
   - chapter: 25
     title: Biathlon Rules for use on NRAA Ranges
     status: renumbered
     now: 24
     since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
   - chapter: 26
-    title: Legacy chapter 26
+    title: Drug Policy
     status: rescinded
     since: V8.0 (1 Jan 2026)
-    note: Replaced by Parts 1–8.
+    note: Replaced by the New SSR V2.0 (now Parts 1–8).
+    date: '2026-01-01'
   appendices:
-    '3': Chapter 16
-    4a: Chapter 19
-    4b: Appendix I
-    4c: Appendix J
-    4d: Appendix K
-    4e: Appendix L
-    '9': Appendix M
-    '10': Appendix N
-    '1': rescinded
-    '2': rescinded
-    '5': rescinded
-    '6': rescinded
-    '7': rescinded
-    '8': rescinded
+  - appendix: '1'
+    title: Approved Projectiles and Powder
+    to: Chapter 3
+    status: rescinded
+    since: V8.0 (1 Jan 2026)
+    date: '2026-01-01'
+  - appendix: '2'
+    title: Gauge Design
+    to: Chapter 4
+    status: rescinded
+    since: V8.0 (1 Jan 2026)
+    date: '2026-01-01'
+  - appendix: '3'
+    title: Example of Courses of Fire
+    to: Chapter 16
+    status: renumbered
+    now: Chapter 16
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  - appendix: 4a
+    title: Field & Rimfire Class Range Orders
+    to: Chapter 17
+    status: renumbered
+    now: Chapter 19
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  - appendix: 4b
+    title: Field Class Course of Fire
+    to: Chapter 17
+    status: renumbered
+    now: Appendix I
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  - appendix: 4c
+    title: Rimfire Class Course of Fire
+    to: Chapter 17
+    status: renumbered
+    now: Appendix J
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  - appendix: 4d
+    title: FCTS & RCTS (Targets & Ancillary Equipment)
+    to: Chapter 17
+    status: renumbered
+    now: Appendix K
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  - appendix: 4e
+    title: Field & Rimfire Class Grading
+    to: Chapter 17
+    status: renumbered
+    now: Appendix L
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  - appendix: '5'
+    title: Safety Alert for Modified Military Rifles
+    status: rescinded
+    since: V8.0 (1 Jan 2026)
+    date: '2026-01-01'
+  - appendix: '6'
+    title: Scoring Procedures for Electronic Targets
+    status: rescinded
+    since: V8.0 (1 Jan 2026)
+    date: '2026-01-01'
+  - appendix: '7'
+    title: National Grading System & OPMP Program
+    status: rescinded
+    since: V8.0 (1 Jan 2026)
+    date: '2026-01-01'
+  - appendix: '8'
+    title: Target Design & Construction
+    status: rescinded
+    since: V8.0 (1 Jan 2026)
+    date: '2026-01-01'
+  - appendix: '9'
+    title: NRAA Service Rifle Approved Standard Class Firearms
+    status: renumbered
+    now: Appendix M
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  - appendix: '10'
+    title: NRAA Service Rifle Approved Sniper Rifles
+    status: renumbered
+    now: Appendix N
+    since: V3.0 (1 Jan 2027)
+    date: '2027-01-01'
+  source: Titles from the SSR V7.3 chapter index (July 2023); removals from the SSR V8.0 chapter index (January 2026).
