@@ -32,6 +32,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
           pip install -r requirements.txt
 
+      - name: Former chapter numbers page matches the register
+        run: python tools/build_former_page.py --check
+
       - name: Rule health check
         id: health
         run: |

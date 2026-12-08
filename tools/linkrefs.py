@@ -96,7 +96,8 @@ def link_html(html, href_for):
             if not m:
                 continue
             closing, tag = m.group(1) == "/", m.group(2).lower()
-            is_former = tag == "span" and "former-ref" in part
+            # old-numbering references, and anything marked class="no-ref", are never linked
+            is_former = tag == "span" and ("former-ref" in part or "no-ref" in part)
             if closing:
                 if skip and skip[-1] == tag:
                     skip.pop()
