@@ -3,7 +3,7 @@
    Pages: the network first (so readers online always see the published text), the saved copy
    when offline. Styles, scripts and images: the saved copy. */
 const BUILD = "e470ed661b1e";
-const BUILT = "2026-12-23T19:40:38Z";
+const BUILT = "2026-12-24T19:38:39Z";
 const FILES = [
 "404.html",
 "about/editions/",
